@@ -13,10 +13,10 @@ So explore, experiment, and have fun!
 
 Currently, the projects encompasses the following fields:
 
-- Skybox
+- [Skybox](Skybox%20generation.md)
   - Skybox generation with diffusion (text-to-image) models.
   - Skybox edition uses inpainting techniques.
-- Terrain
+- [Terrain](Terrain%20generation.md)
   - We use some custom image-to-heightmap models.
 - 3D elements
   - Not implementation yet.
