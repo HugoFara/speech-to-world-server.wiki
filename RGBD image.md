@@ -27,7 +27,7 @@ So, we only need to segment the distant voxels, for instance the voxels with D >
 
 ### Terrain
 
-This segment is more complexe, as some objects have the same depth as the terrain.
+This segment is more complex, as some objects have the same depth as the terrain.
 To solve it, we also use the vertical derivative (or gradient) of the terrain.
 When it is negative or null, it does not represent terrain pixels.
 Using this filter segmentation is acheived.
