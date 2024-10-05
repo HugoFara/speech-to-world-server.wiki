@@ -15,7 +15,7 @@ A terrain is essentially a 3D surface.
 A simple transition from an image to a 3D environment is to use a depth generation model (
 [Models on Hugging Face](https://huggingface.co/models?pipeline_tag=depth-estimation&sort=trending)
 ).
-The details on this technique are documented at [RGBD image generation](RGBD image generation.md).
+The details on this technique are documented at [RGBD image generation](./RGBD%20image.md).
 From now on, we consider that we have RGBD (D for depth) data for the scene.
 
 ## Terrain segmentation
