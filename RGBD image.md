@@ -26,12 +26,12 @@ To segment the skybox, we use the following definition: the skybox represents th
 So, we only need to segment the distant voxels, for instance the voxels with D > 80% of maximum depth.
 Below is is illustration of this selection.
 
-![Binary mask applied to isolate the skybox](<skybox mask.png>)
+![Binary mask applied to isolate the skybox](<media/segmentation/skybox mask.png>)
 
 ### Terrain
 
 This segment is more complex, as some objects have the same depth as the terrain.
-![Terrain depth map](depth_map.png)
+![Terrain depth map](media/segmentation/depth_map.png)
 
 The main idea here is that the terrain has a continuous gradient,
 while objects are mostly "flat".
@@ -40,10 +40,10 @@ preventing any segmentation.
 In order to reduce the noise, we first apply a "brushing" of the terrain's depth:
 from bottom to top, the depth can only increase.
 It generates a "monotonous" depth map:
-![Monotonous depth map](monotonous_depth.png)
+![Monotonous depth map](media/segmentation/monotonous_depth.png)
 
 Then, we compute the vertical gradient:
-![Gradient depth map](gradient.png)
+![Gradient depth map](media/segmentation/gradient.png)
 
 Here, we can start to see the shape of the terrain,
 and wide areas where the vertical gradient is positive or null.
@@ -52,7 +52,7 @@ For each horizontal line, we replace the areas of gradient >= 0 by the mean of t
 pixels with striclty negative gradient on this horizontal line.
 
 It gives use a new "completed" depth map, that we call "corrupted" depth.
-![Corrupted depth map](corrupted_depth.png)
+![Corrupted depth map](media/segmentation/corrupted_depth.png)
 
 The top white areas is a zone where the gradient is null everywhere,
 which is normal for the sky.
@@ -67,10 +67,10 @@ In order to get an absolute difference (not relative to the distance),
 we also multiply each horizontal line by it's average depth.
 It gives us an "adherence" depth map where the terrain is clearly isolated.
 
-![Terrain adherence map](adherence_map.png)
+![Terrain adherence map](media/segmentation/adherence_map.png)
 
 We can only use a thresold on the map to create a binary mask.
-![Terrain binary mask](<terrain mask.png>)
+![Terrain binary mask](<media/segmentation/terrain mask.png>)
 
 Terrain segmentation is achieved!
 
